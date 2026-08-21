@@ -1,0 +1,26 @@
+{% extends 'base.html' %} {% block body %}
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Title</title>
+  </head>
+  <body>
+    <form method="POST">
+      {% csrf_token %}
+      <table align="content">
+        <tr>
+          <td>{{employee.as_table}}</td>
+          <td>
+            <button type="submit">submit</button>
+          </td>
+          <td><a href="/show">Show Data</a></td>          
+        </tr>
+      </table>
+    </form>
+  </body>
+</html>
+
+{% endblock %}

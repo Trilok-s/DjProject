@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Index</title>
+    {% load static %}
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}"/>
+</head>
+<body>
+    <form method="POST" action="/update/{{employee.id}}">
+        {% csrf_token %}
+    
+        <h3>Update Details</h3>
+        <table>
+            <tr>
+                <td>Employee ID:</td>
+                <td><input type="text" name="eid" id="id_eid" required maxlength="20" value="{{employee.eid}}"></td>
+            </tr>
+            <tr>
+                <td>Employee Name:</td>
+                <td><input type="text" name="ename" id="id_ename" required maxlength="100" value="{{employee.ename}}"></td>
+            </tr>
+            <tr>
+                <td>Employee email:</td>
+                <td><input type="email" name="eemail" id="id_eemail" required maxlength="254" value="{{employee.eemail}}"></td>
+            </tr>
+            <tr>
+                <td>Employee Contact</td>
+                <td><input type="text" name="econtact" id="id_econtact" required maxlength="15" value="{{employee.econtact}}"></td>
+                
+            </tr>
+            <tr>
+               <td><button type="submit">Update</button></td> 
+            </tr>
+        </table>
+    </form>
+    
+</body>
+</html>

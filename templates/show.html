@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data show</title>
+</head>
+<body>
+    <table border="1">
+        <thead>
+            <tr>
+                
+                <th>ID</th>
+                <th>Employee ID</th>
+                <th>Employee Name</th>
+                <th>Employee Email</th>
+                <th>Employee Contact</th>
+                <th>Employee Password</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for employee in chacha %}
+            <tr>
+                <td>{{employee.id}}</td>
+                <td>{{employee.eid}}</td>
+                <td>{{employee.ename}}</td>
+                <td>{{employee.eemail}}</td>
+                <td>{{employee.econtact}}</td>
+                <td>{{employee.password}}</td>
+                <td><a href="/delete/{{employee.id}}">Delete</a></td>
+                <td><a href="/edit/{{employee.id}}">Update</a></td>
+            </tr>
+            <tr><td> <a href="/index">Go to Home</a> </td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+            
+            <form method="post" action="/search/">
+                {% csrf_token %}
+                <table>
+                    <tr>
+                        <td>ID</td>
+                        <td><input type="text" name="ID"></td>
+                    </tr>
+                    <tr>
+                        <td><button type="submit">Search</button></td>
+                    </tr>
+                </table>
+    </form>
+</body>
+</html>
+
+
+<!-- state management tacnic in django session or cookie  Next tip-->

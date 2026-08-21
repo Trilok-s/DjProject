@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block body %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign in</title>
+</head>
+<body>
+    <h1>
+        <p>Sign in</p>
+    </h1>
+   
+    
+        <form action="" method="post">
+             {% csrf_token %}
+            <p>user: <input type="text" name="username"/></p>
+            <p >password: <input type="password" name="password"/></p>
+            <p> <input type="submit" value="Sign in"></p>
+            <p >{{error}}</p>
+        </form>
+    
+</body>
+</html>
+
+{% endblock %}
+
+ <!-- <link rel="stylesheet" type="text/css" href="{% static 'css/style.css' %}">
+
+<form action="" style="text-align: left; border-radius: 2px;">
+    <fieldset>
+        <legend>Registration Here</legend><br><br>
+        <label for="username">Username: </label>
+        <input type="text" id="username" placeholder="Enter your name here"><br>
+        <label for="password">Password: </label>
+        <input type="password" id="password" placeholder="Enter Password"><br>
+        <label for="email">Email: </label>
+        <input type="email" id="email" placeholder="Enter Email "><br>
+        <label for="git">Github Link here: </label>
+        <input type="url" id="git" placeholder="Enter here Github url"><br>
+        <label for="">Select your Gender:</label><br><br>
+        <input type="radio" id="male" name="gender"> <label for="male">Male</label><br>
+        <input type="radio" id="female" name="gender"> <label for="female">Female</label><br>
+        <input type="radio" id="others" name="gender"> <label for="others">Other</label><br>
+        <br>
+        <label for="">Programming Languages:</label><br><br>
+        <input type="checkbox" id="" name=""><label for="">Java</label><br>
+        <input type="checkbox" id="" name=""> <label for="">Python</label><br>
+        <input type="checkbox" id="" name=""><label for="">Php</label><br>
+        <input type="checkbox" id="" name=""><label for="">C++</label><br>
+        <button type="submit">Submit here</button>
+        <button type="reset">Clear All</button>
+    </fieldset>
+</form> -->
